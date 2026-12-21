@@ -1,0 +1,26 @@
+# Image filenames to fetch from the old site into img/
+2025-12-15_10-22-52-high.jpg
+achterom-standard-1vrqd8.jpg
+achtersteeg-standard-udg67o.jpg
+container-high-wiq4eh.jpg
+drieluik-2-high-5gik3m.jpg
+driewittepuntjes-high.jpg
+een-jong-stel-1-high.jpg
+eentweelin-2-high.jpg
+eentweeling-1-high.jpg
+exhibition-view-een-jong-stel-standard.jpg
+frikandelbroodje-high.jpg
+img_8999-standard.jpg
+jong-stel-2-high.jpg
+om-de-hoek-standard-mszmfa.jpg
+overhemd-front-view-standard-c1g8r0.jpg
+portret-mw-paul-high.jpg
+shirt-standard-x0rr51.jpg
+speedmaster-high.jpg
+stoffig-frank-taal-1-standard-utwsxo.jpg
+stoffig-overview-standard-d5lrbp.jpg
+theedoek-4-detail-standard.jpg
+theedoek-7-2024-standard-je24iz.jpg
+theedoek-7-side-view-standard-um2xka.jpg
+tussenruimte-standard-joce3z.jpg
+washand-1-standard-f4scn3.jpg

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Florens Kool — Painting</title>
+<meta name="description" content="Florens Kool is a Dutch painter from Deventer who renders everyday, overlooked subjects with the precision of fine painting.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f6f6;--ink:#2b2b2b;--mute:#8a8a8a;--frame:#d3d3d3;--bar:#fff;--line:#e4e4e4;--bar-top:46vh}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 15px/1.45 "Inter Tight",Helvetica,Arial,sans-serif;letter-spacing:-.01em;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;width:100%;height:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{height:var(--bar-top);padding:8px 10px 0;display:flex;flex-direction:column}
+.hero h1{margin:0;font-weight:700;letter-spacing:-.055em;line-height:.92;font-size:clamp(44px,7.4vw,112px)}
+.hero h1 .n{display:block;color:var(--ink);padding-left:17.3vw}
+.hero h1 .s{display:block;color:#7d7d7d}
+@media(max-width:700px){.hero{height:auto;min-height:62vh}.hero h1 .n{padding-left:0}}
+</style>
+<header class="hero" id="home">
+  <h1><span class="n">Florens Kool</span><span class="s">A painter in Deventer who gives the overlooked the attention of fine painting.</span></h1>
+</header>
+
+<style>
+.bar{position:sticky;top:var(--bar-top);z-index:20;display:grid;grid-template-columns:124px 116px minmax(0,464px) minmax(0,1fr) 28px;height:29px;background:var(--bar);font-size:14.5px;font-weight:600;white-space:nowrap;align-items:stretch}
+.bar>*{display:flex;align-items:center;padding:0 10px;overflow:hidden;border-right:1px solid var(--line)}
+.bar>*:last-child{border:0}
+.bar nav a{color:var(--mute);transition:color .2s}
+.bar nav a.on{color:var(--ink);text-transform:uppercase}
+.bar nav a:hover{color:var(--ink)}
+.bar .now b{margin-right:6px}
+.bar .now span{color:var(--mute);overflow:hidden;text-overflow:ellipsis}
+.bar .prog{position:relative;padding:0;justify-content:center}
+.bar .prog i{position:absolute;inset:0 auto 0 0;background:#e6e6e6;width:0}
+.bar .prog u{position:relative;width:7px;height:7px;border-radius:50%;background:#bdbdbd}
+.track{position:relative}
+.now-wrap{position:relative}
+@media(max-width:900px){.bar{grid-template-columns:auto auto minmax(0,1fr) 28px}.bar .now{display:none}}
+@media(max-width:700px){:root{--bar-top:0px}.bar{grid-template-columns:auto minmax(0,1fr) 22px}.bar .k2{display:none}.bar .k1 .full{display:inline}}
+</style>
+<div class="bar" id="bar">
+  <div class="k1"><span id="w1">F</span></div>
+  <div class="k2"><span id="w2">K</span></div>
+  <nav id="nav"><a href="#home" data-s="home" class="on">Home</a>,&nbsp;<a href="#work" data-s="work">Work</a>,&nbsp;<a href="#information" data-s="information">Information</a>,&nbsp;<a href="#contact" data-s="contact">Contact</a></nav>
+  <div class="now" id="now"><b id="nowT">NEW</b><span id="nowD">Speedmaster, a still life commissioned by a watch collector (2025)</span></div>
+  <div class="prog"><i id="prog"></i><u></u></div>
+</div>
+
+<style>
+.stream{padding:12vh 0 6vh}
+.item{margin:0 auto 22vh;cursor:zoom-in}
+.item .fr{background:var(--frame);padding:clamp(18px,4vw,42px)}
+.item.c{width:min(532px,88vw)}
+.item.w{width:min(980px,94vw)}
+.item.full{width:100%}
+.item.full .fr{padding:0;background:none}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(6px,1vw,12px);align-items:end}
+.quad{display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1.6vw,18px)}
+.item figcaption{display:flex;justify-content:space-between;gap:16px;padding-top:9px;font-size:13.5px;color:var(--mute)}
+.item figcaption b{color:var(--ink);font-weight:600}
+.item.full figcaption{padding:9px 10px 0}
+.note{width:min(532px,88vw);margin:-14vh auto 22vh;font-size:17px;line-height:1.45;color:#555}
+@media(max-width:700px){.stream{padding-top:6vh}.item{margin-bottom:12vh}.note{margin:-6vh auto 12vh}}
+</style>
+<main class="stream" id="stream"></main>
+
+<style>
+.sec{padding:14vh 10px 10vh;border-top:1px solid var(--line)}
+.sec h2{margin:0 0 6vh;font-weight:700;letter-spacing:-.05em;line-height:.95;font-size:clamp(38px,5.4vw,84px)}
+.sec h2 span{color:#8a8a8a}
+.idx{width:100%;border-collapse:collapse;font-size:15px}
+.idx th{text-align:left;font-weight:600;color:var(--mute);padding:0 10px 10px 0;border-bottom:1px solid #d8d8d8}
+.idx td{padding:11px 10px 11px 0;border-bottom:1px solid #e3e3e3;vertical-align:middle}
+.idx tr.r{cursor:pointer}
+.idx tr.r:hover td{color:#000;background:#fff}
+.idx td:first-child{width:64px}
+.idx td img{width:48px;height:48px;object-fit:cover;background:var(--frame)}
+.idx .t{font-weight:600}
+.idx .m{color:var(--mute)}
+@media(max-width:800px){.idx .hm{display:none}}
+</style>
+<section class="sec" id="work">
+  <h2>Work <span>— paintings 2021–2025</span></h2>
+  <table class="idx"><thead><tr><th></th><th>Title</th><th>Year</th><th class="hm">Size</th><th class="hm">Medium</th><th class="hm">Collection</th></tr></thead><tbody id="idx"></tbody></table>
+</section>
+
+<style>
+.info{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,64px)}
+.info .lead{font-weight:600;letter-spacing:-.03em;line-height:1.15;font-size:clamp(22px,2.3vw,34px);margin:0 0 4vh}
+.info p{max-width:62ch;font-size:16.5px;line-height:1.55;margin:0 0 1.1em;color:#444}
+.info h3{font-size:15px;margin:6vh 0 12px;font-weight:600}
+.ex{list-style:none;margin:0;padding:0;font-size:15px}
+.ex li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px;padding:7px 0;border-bottom:1px solid #e3e3e3}
+.ex li b{font-weight:600;color:var(--mute)}
+.shots{display:grid;gap:12px;align-content:start}
+.shots figure{margin:0;background:var(--frame);padding:clamp(14px,3vw,32px)}
+.shots figcaption{font-size:13.5px;color:var(--mute);padding-top:8px}
+@media(max-width:800px){.info{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="information">
+  <h2>Nothing out of <span>the ordinary</span></h2>
+  <div class="info">
+    <div class="shots">
+      <figure><img loading="lazy" src="img/stoffig-overview-standard-d5lrbp.jpg" alt="Exhibition view of the solo show Stoffig at Frank Taal Gallery"><figcaption>Solo exhibition Stoffig, Frank Taal Gallery, 2024</figcaption></figure>
+      <figure><img loading="lazy" src="img/theedoek-4-detail-standard.jpg" alt="Detail of Theedoek #4"><figcaption>Theedoek #4, detail</figcaption></figure>
+      <figure><img loading="lazy" src="img/img_8999-standard.jpg" alt="Florens Kool"></figure>
+    </div>
+    <div>
+      <p class="lead">I explore how painterly means can be used to depict everyday subjects: banal, trivial and often barely noticed motifs from my immediate surroundings.</p>
+      <p>By rendering these subjects with the attentiveness and precision of fine painting, a tension arises between the careful execution of the work and the apparent carelessness of what is depicted. This tension forms an important driving force within my practice and is continually explored.</p>
+      <p>Illusionism plays a central role in this process, not as mere optical deception, but as a way to play with expectations. Fine painting is often associated with virtuosity for its own sake—an exhibition of skill without necessity. I consciously engage with this connotation, using craft and technique to direct attention toward the inconspicuous and seemingly insignificant aspects of everyday life, and to uncover value in what usually escapes our notice.</p>
+      <p>The subjects I choose have a self-evident presence in our lived environment: objects and materials that have become invisible through their triviality, yet simultaneously carry cultural and sensory value. A plain cheese sandwich, the texture of brick—elements that shape the tactility of the world around us. I am drawn to subjects in which a strong sense of place emerges, where the everyday also reveals something culturally specific. My aim is to paint these motifs in a way that preserves their banal appearance while simultaneously making their underlying layers visible.</p>
+      <h3>Collections</h3>
+      <ul class="ex" id="col"></ul>
+      <h3>Exhibitions</h3>
+      <ul class="ex" id="exh"></ul>
+    </div>
+  </div>
+</section>
+
+<style>
+.contact .big{font-weight:700;letter-spacing:-.05em;line-height:1;font-size:clamp(30px,5.4vw,84px);display:block;margin-bottom:6vh;overflow-wrap:anywhere}
+.contact .big:hover{color:#7d7d7d}
+.cgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;font-size:15px}
+.cgrid b{display:block;color:var(--mute);font-weight:600;margin-bottom:6px}
+.cgrid a:hover{color:#7d7d7d}
+.contact p{max-width:52ch;font-size:16.5px;color:#444;margin:0 0 5vh}
+footer{display:flex;justify-content:space-between;padding:22vh 10px 12px;font-size:13.5px;color:var(--mute)}
+@media(max-width:800px){.cgrid{grid-template-columns:1fr 1fr}}
+</style>
+<section class="sec contact" id="contact">
+  <h2>Contact</h2>
+  <p>Interested in the work, have a question, or would you like to discuss a collaboration or commission? Please get in touch.</p>
+  <a class="big" href="mailto:florenskool@gmail.com">florenskool@gmail.com</a>
+  <div class="cgrid">
+    <div><b>Phone</b><a href="tel:+31651038994">+31 6 51 03 89 94</a></div>
+    <div><b>Social</b><a href="https://instagram.com/florenskool" target="_blank" rel="noopener">Instagram</a><br><a href="https://wa.me/31651038994" target="_blank" rel="noopener">WhatsApp</a></div>
+    <div><b>Studio</b>Rielerweg 62<br>7614 ZH Deventer</div>
+    <div><b>Gallery</b>Frank Taal Gallery</div>
+  </div>
+  <footer><span>© Florens Kool</span><a href="#home">Back to top ↑</a></footer>
+</section>
+
+<style>
+.lb{position:fixed;inset:0;z-index:50;background:rgba(246,246,246,.97);display:none;flex-direction:column;align-items:center;justify-content:center;padding:4vh 4vw;cursor:zoom-out}
+.lb.open{display:flex}
+.lb img{width:auto;max-width:100%;max-height:84vh;object-fit:contain}
+.lb p{font-size:14px;color:var(--mute);margin:12px 0 0;text-align:center}
+.lb p b{color:var(--ink)}
+</style>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Enlarged image"><img id="lbI" alt=""><p id="lbC"></p></div>
+
+<script>
+{
+const P='img/';
+// Works in the order they appear on the home stream
+const works=[
+ {t:'Speedmaster',y:'2025',s:'23,5 × 30 cm',m:'Oil-paint on panel',c:'Private collection',l:'c',img:['speedmaster-high.jpg'],
+  d:'A still life commissioned by a watch collector',
+  note:'Painted in commission for a dedicated watch collector. The legendary Speedmaster appears as a beloved everyday object, while subtle references reveal the owner\u2019s personal connection to it. As in classical still lifes, both watch and painting become objects of desire.'},
+ {t:'Een jong stel',en:'A young couple',y:'2023',s:'2 × 90 × 180 cm',m:'Oil-paint on wooden panel',c:'',l:'w',pair:1,img:['een-jong-stel-1-high.jpg','jong-stel-2-high.jpg'],d:'A life-size double portrait on two panels'},
+ {t:'Reality Check',y:'2025',s:'',m:'Exhibition view',c:'Museum MORE, Gorssel',l:'full',ex:1,img:['exhibition-view-een-jong-stel-standard.jpg'],d:'Exhibition view at Museum MORE'},
+ {t:'Drie witte puntjes',en:'Three white dots',y:'2025',s:'23,5 × 30 cm',m:'Oil-paint on panel',c:'Private collection',l:'c',img:['driewittepuntjes-high.jpg'],d:'Still life'},
+ {t:'Een Minister (Mw. Paul)',en:'A Minister (Ms. Paul)',y:'2024',s:'45 × 60 cm',m:'Oil-paint on panel',c:'Ministry of Education, Culture & Science',l:'c',img:['portret-mw-paul-high.jpg'],
+  d:'Commissioned by the Ministry of Education, Culture & Science',note:'Commissioned by the Dutch Ministry of Education, Culture & Science. Part of the ministry\u2019s collection and on display.'},
+ {t:'Theedoek #7',en:'Kitchen Towel #7',y:'2024',s:'18 × 30 cm',m:'Oil-paint on canvas on panel',c:'Private collection',l:'w',pair:1,img:['theedoek-7-2024-standard-je24iz.jpg','theedoek-7-side-view-standard-um2xka.jpg'],
+  d:'A life-size trompe l\u2019oeil \u201cfolded canvas\u201d',note:'These trompe l\u2019oeil paintings are life-sized \u201cfolded canvases\u201d. Wooden panels were covered with fabrics from coarse to finely woven, then physically folded. Real surface structure and painted illusion interact, blurring the line between object and image.'},
+ {t:'Overhemd',en:'Shirt',y:'2024',s:'32 × 32 cm',m:'Oil-paint on cotton on panel',c:'',l:'w',pair:1,img:['overhemd-front-view-standard-c1g8r0.jpg','shirt-standard-x0rr51.jpg'],d:'Folded canvas, front and side view'},
+ {t:'Washand',en:'Washcloth',y:'2024',s:'14,5 × 20 cm',m:'Oil-paint on panel',c:'Private collection',l:'c',img:['washand-1-standard-f4scn3.jpg'],d:'Folded canvas'},
+ {t:'Stoffig',y:'2024',s:'',m:'Exhibition view',c:'Frank Taal Gallery',l:'full',ex:1,img:['stoffig-frank-taal-1-standard-utwsxo.jpg'],d:'Solo exhibition at Frank Taal Gallery'},
+ {t:'Frikandelbroodje',y:'2025',s:'18 × 24 cm',m:'Oil-paint on panel',c:'',l:'c',img:['frikandelbroodje-high.jpg'],d:'Still life'},
+ {t:'Een tweeling',en:'A twin',y:'2022',s:'2 × 23,5 × 30 cm',m:'Oil-paint on panel',c:'',l:'w',pair:1,img:['eentweeling-1-high.jpg','eentweelin-2-high.jpg'],d:'Diptych'},
+ {t:'In de buurt van',en:'Nearby',y:'2022',s:'3 × 45 × 60 cm',m:'Oil-paint, heavy body acrylics and wood on panel',c:'Museum Flehite, Amersfoort',l:'w',img:['drieluik-2-high-5gik3m.jpg'],
+  d:'Triptych made for Baksteen | Brick at Kunsthal KAdE',note:'Commissioned for the exhibition Baksteen | Brick (2022) at Kunsthal KAdE. The triptych explores brick as the tactile skin of everyday Dutch public space, depicting familiar but non-existing urban corners.'},
+ {t:'Achterom, Achtersteeg, Om de hoek, Tussenruimte',y:'2022',s:'4 × 30 × 40 cm',m:'Oil-paint on panel',c:'',l:'w',quad:1,img:['achterom-standard-1vrqd8.jpg','achtersteeg-standard-udg67o.jpg','om-de-hoek-standard-mszmfa.jpg','tussenruimte-standard-joce3z.jpg'],d:'Four small brick corners'},
+ {t:'Drie witte puntjes #2',y:'2025',s:'23,5 × 30 cm',m:'Oil-paint on panel',c:'',l:'c',img:['2025-12-15_10-22-52-high.jpg'],d:'Still life'},
+ {t:'Container',y:'2021',s:'30 × 72 cm',m:'Oil-paint on panel',c:'Private collection',l:'c',img:['container-high-wiq4eh.jpg'],d:'Panel'}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const title=w=>w.t+(w.en?' ('+w.en+')':'');
+const cap=w=>[w.s,w.m,w.y,w.c].filter(Boolean).join(', ');
+
+document.getElementById('stream').innerHTML=works.map((w,i)=>{
+  const imgs=w.img.map(f=>`<img loading="lazy" src="${P}${esc(f)}" alt="${esc(title(w))}">`).join('');
+  const body=w.pair?`<div class="pair">${imgs}</div>`:w.quad?`<div class="quad">${imgs}</div>`:imgs;
+  return `<figure class="item ${w.l}" id="w${i}" data-i="${i}"><div class="fr">${body}</div><figcaption><b>${esc(title(w))}</b><span>${esc(w.ex?w.c+', '+w.y:w.y)}</span></figcaption></figure>`+(w.note?`<p class="note">${esc(w.note)}</p>`:'');
+}).join('');
+
+document.getElementById('idx').innerHTML=works.map((w,i)=>w.ex?'':`<tr class="r" data-go="w${i}"><td><img loading="lazy" src="${P}${esc(w.img[0])}" alt=""></td><td class="t">${esc(title(w))}</td><td>${esc(w.y)}</td><td class="hm m">${esc(w.s)}</td><td class="hm m">${esc(w.m)}</td><td class="hm m">${esc(w.c)}</td></tr>`).join('');
+
+const ex=[['2025','Reality Check — Museum MORE, Gorssel'],['2025','Art Rotterdam — Frank Taal Gallery'],['2024','Luxe Benen — Marian Cramer Projects, Amsterdam'],['2024','Stoffig (solo) — Frank Taal Gallery'],['2024','Spring Showcase (group show)'],['2024','ECHTER — Moving Gallery, Utrecht'],['2024','Art Rotterdam — Frank Taal Gallery'],['2024','Alles in de wind — Kromhoutstraat, Utrecht'],['2023','Blauwdruk — Kunsthal KAdE'],['2023','BigArt — Bijlmerbajes'],['2023','Prospects — Art Rotterdam'],['2022','Baksteen — Kunsthal KAdE'],['2021','This Art Fair — Kromhouthal, Amsterdam'],['2020','Summerheat — Logman, Utrecht'],['2020','Boven de Bank — Logman, Utrecht'],['2020','Halewinkel Pop-up Store'],['2019','Florens Kool — De Volmolen, Amersfoort'],['2019','The Next Generation — Frame de Galerie, Amersfoort'],['2018','Salon \u201918 — Rietveldpaviljoen, Amersfoort'],['2018','De Postkamer — Lou Oudenoord, Utrecht'],['2018','Kunstbeurs Nul — Amersfoort'],['2018','Another City — Amersfoort'],['2017','Florens Kool — Stadsgalerij, Gemeentehuis Amersfoort'],['2017','Host — Amersfoort'],['2016','Blauwdruk in de Zevende Hemel — NH Hotel Amersfoort']];
+document.getElementById('exh').innerHTML=ex.map(([y,t])=>`<li><b>${y}</b><span>${esc(t)}</span></li>`).join('');
+document.getElementById('col').innerHTML=['Ministry of Foreign Affairs','Ministry of Education, Culture & Science','Collectie De Groen','Museum Flehite, Amersfoort'].map(t=>`<li><b>—</b><span>${esc(t)}</span></li>`).join('');
+
+// Sticky bar: name reveal, active nav, current work, progress
+const w1=document.getElementById('w1'),w2=document.getElementById('w2'),prog=document.getElementById('prog'),nowT=document.getElementById('nowT'),nowD=document.getElementById('nowD');
+const N1='Florens',N2='Kool';
+const onScroll=()=>{
+  const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;
+  const f=Math.min(1,y/(innerHeight*.9));
+  w1.textContent=N1.slice(0,Math.max(1,Math.round(f*N1.length)));
+  w2.textContent=N2.slice(0,Math.max(1,Math.round(f*N2.length)));
+  prog.style.width=(h>0?y/h*100:0)+'%';
+};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){const w=works[+e.target.dataset.i];nowT.textContent=w.t;nowD.textContent=w.d+' ('+w.y+')';}},{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('.item').forEach(el=>io.observe(el));
+
+const links=[...document.querySelectorAll('#nav a')];
+const secIo=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){const id=e.target.id==='stream'?'home':e.target.id;links.forEach(a=>a.classList.toggle('on',a.dataset.s===id));if(id!=='home'){nowT.textContent=id==='work'?'Index':id==='information'?'About':'Contact';nowD.textContent=id==='work'?'All paintings, 2021–2025':id==='information'?'Statement, exhibitions and collections':'Commissions and enquiries welcome';}}},{rootMargin:'-46% 0px -53% 0px'});
+['home','stream','work','information','contact'].forEach(id=>secIo.observe(document.getElementById(id)));
+
+document.getElementById('idx').addEventListener('click',e=>{const r=e.target.closest('tr[data-go]');if(r)document.getElementById(r.dataset.go).scrollIntoView({block:'center'});});
+
+// Lightbox
+const lb=document.getElementById('lb'),lbI=document.getElementById('lbI'),lbC=document.getElementById('lbC');
+document.getElementById('stream').addEventListener('click',e=>{const img=e.target.closest('img');if(!img)return;const w=works[+img.closest('.item').dataset.i];lbI.src=img.src;lbI.alt=img.alt;lbC.innerHTML='<b>'+esc(title(w))+'</b><br>'+esc(cap(w));lb.classList.add('open');});
+lb.addEventListener('click',()=>lb.classList.remove('open'));
+addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open');});
+}
+</script>
+</body>
+</html>
