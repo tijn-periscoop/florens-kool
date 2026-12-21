@@ -151,7 +151,7 @@ def build_home_wall():
     main = f'<main class="wall">{"".join(rows)}<a class="more" href="work/">All work →</a></main>'
     write('index.html', page(r, 'Home', {'before': before, 'main': main}, 'Florens Kool — Painting',
                              'Florens Kool is a Dutch painter from Deventer who renders everyday, overlooked subjects with the precision of fine painting.',
-                             'pg-home home', ('NEW', f"{P[0]['title']}, {P[0]['summary'].lower()} ({P[0]['year']})")))
+                             'pg-home home wall-on', ('NEW', f"{P[0]['title']}, {P[0]['summary'].lower()} ({P[0]['year']})")))
 
 
 def build_home():
