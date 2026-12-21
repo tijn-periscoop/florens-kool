@@ -29,7 +29,7 @@
     const io = new IntersectionObserver(es => {
       for (const e of es) if (e.isIntersecting) { nowT.textContent = e.target.dataset.t; nowD.textContent = e.target.dataset.d; }
     }, { rootMargin: '-45% 0px -50% 0px' });
-    document.querySelectorAll('.item').forEach(el => io.observe(el));
+    document.querySelectorAll('.art').forEach(el => io.observe(el));
   }
 
   // Work page: filter + grid/list

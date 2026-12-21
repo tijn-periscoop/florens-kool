@@ -85,23 +85,50 @@ def img(r, f, alt, lazy=True):
     return f'<img{" loading=lazy" if lazy else ""} src="{r}img/{e(f)}" alt="{e(alt)}">'
 
 
-# ---------- Home ----------
+# ---------- Home: one continuous gallery wall ----------
+# Each row hangs on one line. Works are shown at true relative size:
+# (project slug, cut-out image in img/cut/, height in cm, label title, label details)
+WALL = [
+    [('een-jong-stel', 'een-jong-stel-1-high.webp', 180, None, None),
+     ('een-jong-stel', 'jong-stel-2-high.webp', 180, 'Een jong stel (A young couple), 2023', 'Oil-paint on wooden panel, 2 × 90 × 180 cm')],
+    [('speedmaster', 'speedmaster-high.webp', 30, 'Speedmaster, 2025', 'Oil-paint on panel, 23,5 × 30 cm'),
+     ('drie-witte-puntjes', 'driewittepuntjes-high.webp', 30, 'Drie witte puntjes, 2025', 'Oil-paint on panel, 23,5 × 30 cm'),
+     ('drie-witte-puntjes', '2025-12-15_10-22-52-high.webp', 30, 'Drie witte puntjes #2, 2025', 'Oil-paint on panel, 23,5 × 30 cm'),
+     ('frikandelbroodje', 'frikandelbroodje-high.webp', 24, 'Frikandelbroodje, 2025', 'Oil-paint on panel, 18 × 24 cm')],
+    [('baksteen', 'drieluik-2-high-5gik3m.webp', 60, 'In de buurt van (Nearby), 2022', 'Oil-paint, heavy body acrylics and wood on panel, 3 × 45 × 60 cm')],
+    [('folded-canvases', 'theedoek-7-2024-standard-je24iz.webp', 30, 'Theedoek #7 (Kitchen Towel #7), 2024', 'Oil-paint on canvas on panel, 18 × 30 cm'),
+     ('folded-canvases', 'washand-1-standard-f4scn3.webp', 20, 'Washand, 2024', 'Oil-paint on panel, 14,5 × 20 cm'),
+     ('folded-canvases', 'overhemd-front-view-standard-c1g8r0.webp', 32, 'Overhemd (Shirt), 2024', 'Oil-paint on cotton on panel, 32 × 32 cm')],
+    [('een-minister', 'portret-mw-paul-high.webp', 60, 'Een Minister (Mw. Paul), 2024', 'Oil-paint on panel, 45 × 60 cm'),
+     ('een-tweeling', 'eentweeling-1-high.webp', 33, None, None),
+     ('een-tweeling', 'eentweelin-2-high.webp', 33, 'Een tweeling (A twin), 2022', 'Oil-paint on panel, 2 × 23,5 × 30 cm')],
+    [('container', 'container-high-wiq4eh.webp', 30, 'Container, 2021', 'Oil-paint on panel, 30 × 72 cm'),
+     ('baksteen', 'achterom-standard-1vrqd8.webp', 40, 'Achterom, 2022', 'Oil-paint on panel, 30 × 40 cm'),
+     ('baksteen', 'achtersteeg-standard-udg67o.webp', 40, 'Achtersteeg, 2022', 'Oil-paint on panel, 30 × 40 cm'),
+     ('baksteen', 'om-de-hoek-standard-mszmfa.webp', 40, 'Om de hoek, 2022', 'Oil-paint on panel, 30 × 40 cm'),
+     ('baksteen', 'tussenruimte-standard-joce3z.webp', 40, 'Tussenruimte, 2022', 'Oil-paint on panel, 30 × 40 cm')],
+]
+
+
 def build_home():
     r = ''
-    items = []
-    for i, p in enumerate(P):
-        first = p['blocks'][0]
-        wide = first['type'] in ('pair', 'wide', 'quad', 'full')
-        imgs = ''.join(img(r, f, title(p)) for f in (first['images'][:2] if first['type'] == 'pair' else [p['cover']]))
-        inner = f'<div class="pair">{imgs}</div>' if first['type'] == 'pair' else imgs
-        items.append(
-            f'<a class="item {"w" if first["type"] in ("pair", "wide") else "c"}" href="project/{e(p["slug"])}/" '
-            f'data-t="{e(p["title"])}" data-d="{e(p["summary"])} ({e(p["year"])})">'
-            f'<figure><div class="fr">{inner}</div><figcaption><b>{e(title(p))}</b><span>{e(", ".join(p["categories"]))}, {e(p["year"])}</span></figcaption></figure></a>')
+    sizes = json.load(open(os.path.join(ROOT, 'img', 'cut', 'sizes.json')))
+    byslug = {p['slug']: p for p in P}
+    rows = []
+    for row in WALL:
+        arts = []
+        for slug, f, hcm, lt, ld in row:
+            p = byslug[slug]
+            w, h = sizes[f]
+            label = f'<span class="lbl"><b>{e(lt)}</b>{e(ld)}</span>' if lt else ''
+            arts.append(
+                f'<a class="art" href="project/{e(slug)}/" style="--h:{hcm}" data-t="{e(p["title"])}" data-d="{e(p["summary"])} ({e(p["year"])})">'
+                f'<img loading="lazy" src="img/cut/{e(f)}" width="{w}" height="{h}" alt="{e(lt or title(p))}">{label}</a>')
+        rows.append(f'<div class="hang">{"".join(arts)}</div>')
     before = '''<header class="hero" id="top">
   <h1 class="big"><span class="n">Florens Kool</span><span class="g">A painter in Deventer who gives the overlooked the attention of fine painting.</span></h1>
 </header>'''
-    main = f'<main class="stream">{"".join(items)}<a class="more" href="work/">All work →</a></main>'
+    main = f'<main class="wall">{"".join(rows)}<a class="more" href="work/">All work →</a></main>'
     write('index.html', page(r, 'Home', {'before': before, 'main': main}, 'Florens Kool — Painting',
                              'Florens Kool is a Dutch painter from Deventer who renders everyday, overlooked subjects with the precision of fine painting.',
                              'pg-home home', ('NEW', f"{P[0]['title']}, {P[0]['summary'].lower()} ({P[0]['year']})")))
