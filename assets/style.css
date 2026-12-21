@@ -27,8 +27,8 @@ img{display:block;width:100%;height:auto}
 .bar nav a{color:var(--mute);transition:color .2s}
 .bar nav a.on{color:var(--ink)}
 .bar nav a:hover{color:var(--ink)}
-.bar .now b{margin-right:6px}
-.bar .now span{color:var(--mute);overflow:hidden;text-overflow:ellipsis}
+.bar .now b{flex:0 0 auto;max-width:65%;margin-right:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar .now span{flex:1 1 0;min-width:0;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .bar .prog{position:relative;padding:0;justify-content:center}
 .bar .prog i{position:absolute;inset:0 auto 0 0;background:var(--prog);width:0}
 .bar .prog u{position:relative;width:7px;height:7px;border-radius:50%;background:var(--dot)}
