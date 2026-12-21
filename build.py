@@ -186,6 +186,39 @@ def build_home():
 
 
 # ---------- Work ----------
+def tile(r, p):
+    """Overview tile: cropped into the painting, zooms out to the whole photo on hover."""
+    from struct import unpack
+    crops = json.load(open(os.path.join(ROOT, 'data', 'crops.json')))
+    f = p['cover']
+    W, H = img_size(os.path.join(ROOT, 'img', f))
+    A = W / H
+    x, y, w, h = crops.get(f, [0, 0, 1, 1])
+    crop = (100 / w, -x / w * 100, -y / (w * A * 1.25) * 100)
+    full = (100, 0, (1 - .8 / A) / 2 * 100) if A >= .8 else (125 * A, (100 - 125 * A) / 2, 0)
+    if f not in crops:
+        crop = full
+    v = ';'.join(f'--{k}:{n:.2f}%' for k, n in zip(('w', 'l', 't', 'w2', 'l2', 't2'), crop + full))
+    return f'<div class="tile" style="{v}">{img(r, f, title(p))}</div>'
+
+
+def img_size(path):
+    """Width and height of a JPEG without extra libraries."""
+    with open(path, 'rb') as fh:
+        d = fh.read()
+    i = 2
+    while i < len(d):
+        if d[i] != 0xFF:
+            i += 1
+            continue
+        mk = d[i + 1]
+        ln = int.from_bytes(d[i + 2:i + 4], 'big')
+        if mk in (0xC0, 0xC1, 0xC2):
+            return int.from_bytes(d[i + 7:i + 9], 'big'), int.from_bytes(d[i + 5:i + 7], 'big')
+        i += 2 + ln
+    raise ValueError(path)
+
+
 def build_work():
     r = '../'
     cats = ['All'] + sorted({c for p in P for c in p['categories']})
@@ -195,7 +228,7 @@ def build_work():
         dc = e('|'.join(p['categories']))
         sm = summary(p)
         cards.append(
-            f'<a class="card" href="{r}project/{e(p["slug"])}/" data-cats="{dc}"><figure><div class="fr">{img(r, p["cover"], title(p))}</div>'
+            f'<a class="card" href="{r}project/{e(p["slug"])}/" data-cats="{dc}"><figure>{tile(r, p)}'
             f'<figcaption><span class="n">{n}</span>{lbl(*summary(p))}</figcaption></figure></a>')
         rows.append(
             f'<a href="{r}project/{e(p["slug"])}/" data-cats="{dc}"><span class="num m">{n}</span>{img(r, p["cover"], "")}'
