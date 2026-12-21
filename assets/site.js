@@ -26,10 +26,23 @@
   // Home: the bar shows the work that is in view
   const nowT = document.getElementById('nowT'), nowD = document.getElementById('nowD');
   if (home && nowT) {
-    const io = new IntersectionObserver(es => {
-      for (const e of es) if (e.isIntersecting) { nowT.textContent = e.target.dataset.t; nowD.textContent = e.target.dataset.d; }
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    document.querySelectorAll('.art').forEach(el => io.observe(el));
+    // Show the work whose centre is nearest to the bar
+    const arts = [...document.querySelectorAll('.art')];
+    const bar = document.querySelector('.bar');
+    let cur = null, tick = false;
+    const pick = () => {
+      tick = false;
+      const line = bar.getBoundingClientRect().top + 15;
+      let best = null, bd = Infinity;
+      for (const a of arts) {
+        const r = a.getBoundingClientRect(), d = Math.abs((r.top + r.bottom) / 2 - line);
+        if (d < bd) { bd = d; best = a; }
+      }
+      if (best && best !== cur && bd < innerHeight * .6) {
+        cur = best; nowT.textContent = best.dataset.t; nowD.textContent = best.dataset.d;
+      }
+    };
+    addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(pick); } }, { passive: true });
   }
 
   // Work page: filter + grid/list
