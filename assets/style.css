@@ -157,6 +157,21 @@ footer a:hover{color:var(--ink)}
 @media(max-width:900px){.wall{--cm:.75vw;gap:120px}}
 @media(max-width:600px){.wall{--cm:.46vw;padding-inline:3vw}.hang{gap:110px calc(var(--cm)*10)}.lbl{width:max(100%,140px);font-size:11px}}
 
+/* Artwork info: title / material / size / year */
+.lbl4{display:flex;flex-direction:column;gap:1px;font-size:13.5px;line-height:1.35;color:var(--mute)}
+.lbl4 .l-t{color:var(--ink);font-weight:600;font-size:15px;letter-spacing:-.015em;margin-bottom:2px}
+.lbl4 .l-m{font-style:italic}
+.lbl4 .l-s{font-variant-numeric:tabular-nums}
+.lbl4 .l-y{color:var(--ink);font-variant-numeric:tabular-nums}
+.lbl4 .l-x{margin-top:4px;font-size:12.5px}
+figcaption:has(.lbl4){display:flex;justify-content:flex-start;gap:14px;padding-top:12px}
+figcaption .n{color:var(--mute);font-size:13.5px;line-height:1.55;font-variant-numeric:tabular-nums}
+.item:hover .l-t,.card:hover .l-t{text-decoration:underline;text-underline-offset:3px}
+.specs li{padding:14px 0}
+.list a{grid-template-columns:44px 64px minmax(0,1.4fr) minmax(0,1.4fr) minmax(0,1fr) 60px}
+.list .cat{font-style:italic}
+@media(max-width:700px){.list a{grid-template-columns:64px minmax(0,1fr) 50px}.list .sz{display:none}}
+
 /* Day / night toggle */
 .mode{display:flex;align-items:center;justify-content:center;padding:0;margin:0;border:0;border-right:1px solid var(--line);background:none;color:var(--ink);cursor:pointer;font:inherit}
 .mode svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}

@@ -27,7 +27,7 @@
   const nowT = document.getElementById('nowT'), nowD = document.getElementById('nowD');
   if (home && nowT) {
     // Show the work whose centre is nearest to the bar
-    const arts = [...document.querySelectorAll('.art')];
+    const arts = [...document.querySelectorAll('.item, .art')];
     const bar = document.querySelector('.bar');
     let cur = null, tick = false;
     const pick = () => {

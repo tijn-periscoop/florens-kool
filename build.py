@@ -34,6 +34,23 @@ def title(p):
     return p['title'] + (f" ({p['subtitle']})" if p.get('subtitle') else '')
 
 
+def lbl(t, medium, size, year, extra=''):
+    """Fixed order for artwork info: title / material / size / year."""
+    rows = [f'<b class="l-t">{e(t)}</b>'] + [f'<span class="l-{k}">{e(v)}</span>' for k, v in
+                                               (('m', medium), ('s', size), ('y', year), ('x', extra)) if v]
+    return f'<span class="lbl4">{"".join(rows)}</span>'
+
+
+def summary(p):
+    """Title / material / size / year for a whole project."""
+    ws = p['works']
+    if len(ws) == 1:
+        w = ws[0]
+        return title(p), w['medium'], w['size'], w['year']
+    media = {w['medium'] for w in ws}
+    return title(p), p.get('medium') or (ws[0]['medium'] if len(media) == 1 else ''), p.get('size') or f'{len(ws)} works', p['year']
+
+
 def page(r, active, body, ttl, desc, cls='', now=('', '')):
     nav = ',&nbsp;'.join(
         f'<a href="{r}{href}"{" class=on" if name == active else ""}>{name}</a>'
@@ -110,7 +127,10 @@ WALL = [
 ]
 
 
-def build_home():
+HOME_WALL = False  # switch on once proper cut-outs are in img/cut/
+
+
+def build_home_wall():
     r = ''
     sizes = json.load(open(os.path.join(ROOT, 'img', 'cut', 'sizes.json')))
     byslug = {p['slug']: p for p in P}
@@ -134,6 +154,28 @@ def build_home():
                              'pg-home home', ('NEW', f"{P[0]['title']}, {P[0]['summary'].lower()} ({P[0]['year']})")))
 
 
+def build_home():
+    if HOME_WALL:
+        return build_home_wall()
+    r = ''
+    items = []
+    for p in P:
+        first = p['blocks'][0]
+        imgs = ''.join(img(r, f, title(p)) for f in (first['images'][:2] if first['type'] == 'pair' else [p['cover']]))
+        inner = f'<div class="pair">{imgs}</div>' if first['type'] == 'pair' else imgs
+        items.append(
+            f'<a class="item {"w" if first["type"] in ("pair", "wide") else "c"}" href="project/{e(p["slug"])}/" '
+            f'data-t="{e(p["title"])}" data-d="{e(p["summary"])} ({e(p["year"])})">'
+            f'<figure><div class="fr">{inner}</div><figcaption>{lbl(*summary(p))}</figcaption></figure></a>')
+    before = '''<header class="hero" id="top">
+  <h1 class="big"><span class="n">Florens Kool</span><span class="g">A painter in Deventer who gives the overlooked the attention of fine painting.</span></h1>
+</header>'''
+    main = f'<main class="stream">{"".join(items)}<a class="more" href="work/">All work →</a></main>'
+    write('index.html', page(r, 'Home', {'before': before, 'main': main}, 'Florens Kool — Painting',
+                             'Florens Kool is a Dutch painter from Deventer who renders everyday, overlooked subjects with the precision of fine painting.',
+                             'pg-home home', ('NEW', f"{P[0]['title']}, {P[0]['summary'].lower()} ({P[0]['year']})")))
+
+
 # ---------- Work ----------
 def build_work():
     r = '../'
@@ -142,12 +184,13 @@ def build_work():
     for i, p in enumerate(P):
         n = f'{i + 1:02d}'
         dc = e('|'.join(p['categories']))
+        sm = summary(p)
         cards.append(
             f'<a class="card" href="{r}project/{e(p["slug"])}/" data-cats="{dc}"><figure><div class="fr">{img(r, p["cover"], title(p))}</div>'
-            f'<figcaption><span><span>{n}</span><b>{e(p["title"])}</b></span><span>{e(" · ".join(p["categories"]))}</span></figcaption></figure></a>')
+            f'<figcaption><span class="n">{n}</span>{lbl(*summary(p))}</figcaption></figure></a>')
         rows.append(
             f'<a href="{r}project/{e(p["slug"])}/" data-cats="{dc}"><span class="num m">{n}</span>{img(r, p["cover"], "")}'
-            f'<span>{e(title(p))}</span><span class="cat m">{e(" · ".join(p["categories"]))}</span><span class="m">{e(p["year"])}</span></a>')
+            f'<b>{e(sm[0])}</b><span class="cat m">{e(sm[1])}</span><span class="sz m">{e(sm[2])}</span><span class="m">{e(sm[3])}</span></a>')
     filt = ''.join(f'<button type="button" data-f="{e(c)}"{" class=on" if c == "All" else ""}>{e(c)}</button>' for c in cats)
     main = f'''<header class="top"><h1 class="big" id="filterTitle">All</h1></header>
 <div id="work">
@@ -175,10 +218,9 @@ def build_project(i, p):
         blocks.append(f'<figure class="zoom {cls}"><div class="fr">{inner}</div>{cap}</figure>')
     w0 = p['works'][0]
     coll = next((w['collection'] for w in p['works'] if w['collection']), '—')
-    meta = [('Year', p['year']), ('Category', ', '.join(p['categories'])),
-            ('Size' if len(p['works']) == 1 else 'Works', w0['size'] if len(p['works']) == 1 else f"{len(p['works'])} paintings"),
-            ('Collection', coll)]
-    specs = ''.join(f'<li><b>{e(w["title"])}</b><span>{e(", ".join(x for x in [w["size"], w["medium"], w["year"], w["collection"]] if x))}</span></li>' for w in p['works'])
+    _, med, size, year = summary(p)
+    meta = [('Material', med or '—'), ('Size', size), ('Year', year), ('Collection', coll)]
+    specs = ''.join(f'<li>{lbl(w["title"], w["medium"], w["size"], w["year"], w["collection"])}</li>' for w in p['works'])
     lead = f'<p class="lead">{e(p["intro"])}</p>' if p.get('intro') else ''
     text = ''.join(f'<p>{e(t)}</p>' for t in p.get('text', []))
     nxt = P[(i + 1) % len(P)]
