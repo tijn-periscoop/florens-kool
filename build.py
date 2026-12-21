@@ -9,6 +9,8 @@ import json, os, html, shutil
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 P = json.load(open(os.path.join(ROOT, 'data', 'projects.json'), encoding='utf-8'))
+import hashlib
+V = lambda f: hashlib.md5(open(os.path.join(ROOT, 'assets', f), 'rb').read()).hexdigest()[:8]
 e = lambda s: html.escape(str(s or ''), quote=True)
 
 EXHIBITIONS = [
@@ -46,7 +48,7 @@ def page(r, active, body, ttl, desc, cls='', now=('', '')):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{r}assets/style.css">
+<link rel="stylesheet" href="{r}assets/style.css?v={V('style.css')}">
 <script>try{{if(localStorage.getItem('fk-theme')==='dark')document.documentElement.dataset.theme='dark'}}catch(e){{}}</script>
 </head>
 <body class="{cls}">
@@ -66,7 +68,7 @@ def page(r, active, body, ttl, desc, cls='', now=('', '')):
   <a href="https://instagram.com/florenskool" target="_blank" rel="noopener">Instagram</a>
   <a href="#top" onclick="scrollTo(0,0);return false">Back to top ↑</a>
 </footer>
-<script src="{r}assets/site.js"></script>
+<script src="{r}assets/site.js?v={V('site.js')}"></script>
 </body>
 </html>
 '''

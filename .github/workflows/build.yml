@@ -1,7 +1,7 @@
 name: Build site
 on:
   push:
-    paths: ['data/**', 'build.py']
+    paths: ['data/**', 'build.py', 'assets/**']
   workflow_dispatch:
 permissions:
   contents: write
