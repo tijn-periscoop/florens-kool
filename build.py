@@ -47,6 +47,7 @@ def page(r, active, body, ttl, desc, cls='', now=('', '')):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{r}assets/style.css">
+<script>try{{if(localStorage.getItem('fk-theme')==='dark')document.documentElement.dataset.theme='dark'}}catch(e){{}}</script>
 </head>
 <body class="{cls}">
 {body['before'] if isinstance(body, dict) else ''}
@@ -55,6 +56,7 @@ def page(r, active, body, ttl, desc, cls='', now=('', '')):
   <div class="k2"><a href="{r}" id="w2">Kool</a></div>
   <nav>{nav}</nav>
   <div class="now"><b id="nowT">{e(now[0])}</b><span id="nowD">{e(now[1])}</span></div>
+  <button class="mode" id="mode" type="button" aria-label="Switch to night mode"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.3 8.3 0 0 1 9.4 4a8.3 8.3 0 1 0 10.6 10.6z"/></svg></button>
   <div class="prog"><i id="prog"></i><u></u></div>
 </div>
 {body['main'] if isinstance(body, dict) else body}
@@ -100,7 +102,7 @@ def build_home():
     main = f'<main class="stream">{"".join(items)}<a class="more" href="work/">All work →</a></main>'
     write('index.html', page(r, 'Home', {'before': before, 'main': main}, 'Florens Kool — Painting',
                              'Florens Kool is a Dutch painter from Deventer who renders everyday, overlooked subjects with the precision of fine painting.',
-                             'home', ('NEW', f"{P[0]['title']}, {P[0]['summary'].lower()} ({P[0]['year']})")))
+                             'pg-home home', ('NEW', f"{P[0]['title']}, {P[0]['summary'].lower()} ({P[0]['year']})")))
 
 
 # ---------- Work ----------
@@ -127,7 +129,7 @@ def build_work():
 <div class="grid">{"".join(cards)}</div>
 <div class="list">{"".join(rows)}</div>
 </div>'''
-    write('work/index.html', page(r, 'Work', main, 'Work — Florens Kool', 'All paintings by Florens Kool, 2021–2025.', 'work',
+    write('work/index.html', page(r, 'Work', main, 'Work — Florens Kool', 'All paintings by Florens Kool, 2021–2025.', 'pg-work',
                                   ('Work', f'{len(P)} projects, 2021–2025')))
 
 
@@ -161,7 +163,7 @@ def build_project(i, p):
 <div class="lb" id="lb" role="dialog" aria-label="Enlarged image"><img alt=""></div>'''
     write(f'project/{p["slug"]}/index.html', page(r, 'Work', main, f'{title(p)} — Florens Kool',
                                                   f'{title(p)}, {p["year"]}. {p["summary"]}. Painting by Florens Kool.',
-                                                  'project', (p['title'], f"{p['summary']} ({p['year']})")))
+                                                  'pg-project', (p['title'], f"{p['summary']} ({p['year']})")))
 
 
 # ---------- Information ----------
@@ -186,7 +188,7 @@ def build_info():
   </div>
 </section>'''
     write('information/index.html', page(r, 'Information', main, 'Information — Florens Kool',
-                                         'About Florens Kool: statement, exhibitions and collections.', 'info',
+                                         'About Florens Kool: statement, exhibitions and collections.', 'pg-info',
                                          ('About', 'Statement, exhibitions and collections')))
 
 
@@ -205,7 +207,7 @@ def build_contact():
   </div>
 </section>'''
     write('contact/index.html', page(r, 'Contact', main, 'Contact — Florens Kool', 'Contact Florens Kool for enquiries and commissions.',
-                                     'contact', ('Contact', 'Commissions and enquiries welcome')))
+                                     'pg-contact', ('Contact', 'Commissions and enquiries welcome')))
 
 
 if __name__ == '__main__':

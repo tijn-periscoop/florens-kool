@@ -1,7 +1,18 @@
 {
+  // Day / night
+  const mode = document.getElementById('mode');
+  const setLabel = () => mode && mode.setAttribute('aria-label', document.documentElement.dataset.theme === 'dark' ? 'Switch to day mode' : 'Switch to night mode');
+  setLabel();
+  if (mode) mode.addEventListener('click', () => {
+    const dark = document.documentElement.dataset.theme !== 'dark';
+    if (dark) document.documentElement.dataset.theme = 'dark'; else delete document.documentElement.dataset.theme;
+    try { localStorage.setItem('fk-theme', dark ? 'dark' : 'light'); } catch (e) {}
+    setLabel();
+  });
+
   // Name reveal + progress in the sticky bar
   const w1 = document.getElementById('w1'), w2 = document.getElementById('w2'), prog = document.getElementById('prog');
-  const home = document.body.classList.contains('home');
+  const home = document.body.classList.contains('pg-home');
   const onScroll = () => {
     const y = scrollY, h = document.documentElement.scrollHeight - innerHeight;
     const f = home ? Math.min(1, y / (innerHeight * .9)) : 1;
