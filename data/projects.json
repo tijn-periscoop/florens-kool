@@ -1,0 +1,388 @@
+[
+  {
+    "slug": "speedmaster",
+    "title": "Speedmaster",
+    "year": "2025",
+    "categories": [
+      "Still life",
+      "Commission"
+    ],
+    "cover": "speedmaster-high.jpg",
+    "summary": "A still life commissioned by a watch collector",
+    "intro": "Painted in commission for a dedicated watch collector, this still life shows the legendary Speedmaster as a beloved everyday object.",
+    "text": [
+      "The Speedmaster is an icon among watch enthusiasts. Here it appears as an ordinary object of daily use, yet for those privy to its secrets, and especially for its owner, subtle references unfold that represent the personal connection to the watch.",
+      "As in classical still life paintings, the collector's items, both the watch and the painting, become objects of desire. By depicting it as ordinary and with extreme precision, the painting shows use and attraction at once: a brilliance the inner magpie immediately recognises."
+    ],
+    "blocks": [
+      {
+        "type": "single",
+        "images": [
+          "speedmaster-high.jpg"
+        ]
+      }
+    ],
+    "works": [
+      {
+        "title": "Speedmaster",
+        "size": "23,5 × 30 cm",
+        "medium": "Oil-paint on panel",
+        "year": "2025",
+        "collection": "Private collection"
+      }
+    ]
+  },
+  {
+    "slug": "een-jong-stel",
+    "title": "Een jong stel",
+    "subtitle": "A young couple",
+    "year": "2023",
+    "categories": [
+      "Portrait"
+    ],
+    "cover": "een-jong-stel-1-high.jpg",
+    "summary": "A life-size double portrait on two panels",
+    "intro": "A life-size double portrait on two panels, shown at the exhibition Reality Check at Museum MORE in Gorssel.",
+    "text": [],
+    "blocks": [
+      {
+        "type": "pair",
+        "images": [
+          "een-jong-stel-1-high.jpg",
+          "jong-stel-2-high.jpg"
+        ]
+      },
+      {
+        "type": "wide",
+        "images": [
+          "exhibition-view-een-jong-stel-standard.jpg"
+        ],
+        "caption": "Exhibition view, Reality Check, Museum MORE, 2025"
+      },
+      {
+        "type": "wide",
+        "images": [
+          "view-standard.jpg"
+        ],
+        "caption": "Exhibition view, Reality Check, Museum MORE, 2025"
+      }
+    ],
+    "works": [
+      {
+        "title": "Een jong stel (A young couple)",
+        "size": "2 × 90 × 180 cm",
+        "medium": "Oil-paint on wooden panel",
+        "year": "2023",
+        "collection": ""
+      }
+    ]
+  },
+  {
+    "slug": "folded-canvases",
+    "title": "Folded canvases",
+    "year": "2024",
+    "categories": [
+      "Trompe l'oeil",
+      "Still life"
+    ],
+    "cover": "theedoek-7-2024-standard-je24iz.jpg",
+    "summary": "Life-size trompe l'oeil paintings of folded fabric",
+    "intro": "These trompe l'oeil paintings are life-sized “folded canvases”, blurring the boundary between object and image, between fiction and reality.",
+    "text": [
+      "Wooden panels were covered with various supports, ranging from coarse to finely woven fabrics such as cotton, linen and burlap, which were then physically folded.",
+      "The spatial presence, the actual surface structure of the support and the illusion of surface texture subtly interact and challenge perception. Part of the series was shown in the solo exhibition Stoffig at Frank Taal Gallery."
+    ],
+    "blocks": [
+      {
+        "type": "pair",
+        "images": [
+          "theedoek-7-2024-standard-je24iz.jpg",
+          "theedoek-7-side-view-standard-um2xka.jpg"
+        ],
+        "caption": "Theedoek #7, front and side view"
+      },
+      {
+        "type": "pair",
+        "images": [
+          "overhemd-front-view-standard-c1g8r0.jpg",
+          "shirt-standard-x0rr51.jpg"
+        ],
+        "caption": "Overhemd, front and side view"
+      },
+      {
+        "type": "single",
+        "images": [
+          "washand-1-standard-f4scn3.jpg"
+        ],
+        "caption": "Washand"
+      },
+      {
+        "type": "full",
+        "images": [
+          "stoffig-frank-taal-1-standard-utwsxo.jpg"
+        ],
+        "caption": "Solo exhibition Stoffig, Frank Taal Gallery, 2024"
+      }
+    ],
+    "works": [
+      {
+        "title": "Theedoek #7 (Kitchen Towel #7)",
+        "size": "18 × 30 cm",
+        "medium": "Oil-paint on canvas on panel",
+        "year": "2024",
+        "collection": "Private collection"
+      },
+      {
+        "title": "Overhemd (Shirt)",
+        "size": "32 × 32 cm",
+        "medium": "Oil-paint on cotton on panel",
+        "year": "2024",
+        "collection": ""
+      },
+      {
+        "title": "Washand (Washcloth)",
+        "size": "14,5 × 20 cm",
+        "medium": "Oil-paint on panel",
+        "year": "2024",
+        "collection": "Private collection"
+      }
+    ]
+  },
+  {
+    "slug": "een-minister",
+    "title": "Een Minister (Mw. Paul)",
+    "subtitle": "A Minister (Ms. Paul)",
+    "year": "2024",
+    "categories": [
+      "Portrait",
+      "Commission"
+    ],
+    "cover": "portret-mw-paul-high.jpg",
+    "summary": "Commissioned by the Ministry of Education, Culture & Science",
+    "intro": "Commissioned by the Dutch Ministry of Education, Culture & Science. The portrait is part of the ministry's collection and on display.",
+    "text": [],
+    "blocks": [
+      {
+        "type": "single",
+        "images": [
+          "portret-mw-paul-high.jpg"
+        ]
+      }
+    ],
+    "works": [
+      {
+        "title": "Een Minister (Mw. Paul)",
+        "size": "45 × 60 cm",
+        "medium": "Oil-paint on panel",
+        "year": "2024",
+        "collection": "Ministry of Education, Culture & Science"
+      }
+    ]
+  },
+  {
+    "slug": "drie-witte-puntjes",
+    "title": "Drie witte puntjes",
+    "subtitle": "Three white dots",
+    "year": "2025",
+    "categories": [
+      "Still life"
+    ],
+    "cover": "driewittepuntjes-high.jpg",
+    "summary": "Two still lifes",
+    "intro": "",
+    "text": [],
+    "blocks": [
+      {
+        "type": "pair",
+        "images": [
+          "driewittepuntjes-high.jpg",
+          "2025-12-15_10-22-52-high.jpg"
+        ]
+      }
+    ],
+    "works": [
+      {
+        "title": "Drie witte puntjes",
+        "size": "23,5 × 30 cm",
+        "medium": "Oil-paint on panel",
+        "year": "2025",
+        "collection": "Private collection"
+      },
+      {
+        "title": "Drie witte puntjes #2",
+        "size": "23,5 × 30 cm",
+        "medium": "Oil-paint on panel",
+        "year": "2025",
+        "collection": ""
+      }
+    ]
+  },
+  {
+    "slug": "frikandelbroodje",
+    "title": "Frikandelbroodje",
+    "year": "2025",
+    "categories": [
+      "Still life"
+    ],
+    "cover": "frikandelbroodje-high.jpg",
+    "summary": "Still life",
+    "intro": "",
+    "text": [],
+    "blocks": [
+      {
+        "type": "single",
+        "images": [
+          "frikandelbroodje-high.jpg"
+        ]
+      }
+    ],
+    "works": [
+      {
+        "title": "Frikandelbroodje",
+        "size": "18 × 24 cm",
+        "medium": "Oil-paint on panel",
+        "year": "2025",
+        "collection": ""
+      }
+    ]
+  },
+  {
+    "slug": "baksteen",
+    "title": "In de buurt van",
+    "subtitle": "Nearby",
+    "year": "2022",
+    "categories": [
+      "Urban",
+      "Commission"
+    ],
+    "cover": "drieluik-2-high-5gik3m.jpg",
+    "summary": "Brick as the tactile skin of Dutch public space",
+    "intro": "Originally commissioned for the exhibition Baksteen | Brick (2022) at Kunsthal KAdE. Now in the collection of Museum Flehite.",
+    "text": [
+      "The triptych explores brick as the tactile skin of everyday Dutch public space, depicting familiar but non-existing urban corners.",
+      "Four smaller panels from the same year continue the theme: Achterom, Achtersteeg, Om de hoek and Tussenruimte."
+    ],
+    "blocks": [
+      {
+        "type": "wide",
+        "images": [
+          "drieluik-2-high-5gik3m.jpg"
+        ],
+        "caption": "In de buurt van (Nearby), triptych"
+      },
+      {
+        "type": "wide",
+        "images": [
+          "view-pagina-1-standard.jpg"
+        ]
+      },
+      {
+        "type": "quad",
+        "images": [
+          "achterom-standard-1vrqd8.jpg",
+          "achtersteeg-standard-udg67o.jpg",
+          "om-de-hoek-standard-mszmfa.jpg",
+          "tussenruimte-standard-joce3z.jpg"
+        ],
+        "caption": "Achterom, Achtersteeg, Om de hoek, Tussenruimte"
+      }
+    ],
+    "works": [
+      {
+        "title": "In de buurt van (Nearby)",
+        "size": "3 × 45 × 60 cm",
+        "medium": "Oil-paint, heavy body acrylics and wood on panel",
+        "year": "2022",
+        "collection": "Museum Flehite, Amersfoort"
+      },
+      {
+        "title": "Achterom",
+        "size": "30 × 40 cm",
+        "medium": "Oil-paint on panel",
+        "year": "2022",
+        "collection": ""
+      },
+      {
+        "title": "Achtersteeg",
+        "size": "30 × 40 cm",
+        "medium": "Oil-paint on panel",
+        "year": "2022",
+        "collection": ""
+      },
+      {
+        "title": "Om de hoek",
+        "size": "30 × 40 cm",
+        "medium": "Oil-paint on panel",
+        "year": "2022",
+        "collection": ""
+      },
+      {
+        "title": "Tussenruimte",
+        "size": "30 × 40 cm",
+        "medium": "Oil-paint on panel",
+        "year": "2022",
+        "collection": ""
+      }
+    ]
+  },
+  {
+    "slug": "een-tweeling",
+    "title": "Een tweeling",
+    "subtitle": "A twin",
+    "year": "2022",
+    "categories": [
+      "Portrait"
+    ],
+    "cover": "eentweeling-1-high.jpg",
+    "summary": "A diptych",
+    "intro": "",
+    "text": [],
+    "blocks": [
+      {
+        "type": "pair",
+        "images": [
+          "eentweeling-1-high.jpg",
+          "eentweelin-2-high.jpg"
+        ]
+      }
+    ],
+    "works": [
+      {
+        "title": "Een tweeling (A twin)",
+        "size": "2 × 23,5 × 30 cm",
+        "medium": "Oil-paint on panel",
+        "year": "2022",
+        "collection": ""
+      }
+    ]
+  },
+  {
+    "slug": "container",
+    "title": "Container",
+    "year": "2021",
+    "categories": [
+      "Urban"
+    ],
+    "cover": "container-high-wiq4eh.jpg",
+    "summary": "Panel",
+    "intro": "",
+    "text": [],
+    "blocks": [
+      {
+        "type": "wide",
+        "images": [
+          "container-high-wiq4eh.jpg"
+        ]
+      }
+    ],
+    "works": [
+      {
+        "title": "Container",
+        "size": "30 × 72 cm",
+        "medium": "Oil-paint on panel",
+        "year": "2021",
+        "collection": "Private collection"
+      }
+    ]
+  }
+]

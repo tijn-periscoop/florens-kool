@@ -1,0 +1,216 @@
+#!/usr/bin/env python3
+"""Builds the Florens Kool site from data/projects.json.
+
+Run `python3 build.py` after editing data/projects.json (a GitHub Action
+also runs it on every push). Generates:
+  index.html, work/, information/, contact/ and project/<slug>/.
+"""
+import json, os, html, shutil
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+P = json.load(open(os.path.join(ROOT, 'data', 'projects.json'), encoding='utf-8'))
+e = lambda s: html.escape(str(s or ''), quote=True)
+
+EXHIBITIONS = [
+    ('2025', 'Reality Check — Museum MORE, Gorssel'), ('2025', 'Art Rotterdam — Frank Taal Gallery'),
+    ('2024', 'Luxe Benen — Marian Cramer Projects, Amsterdam'), ('2024', 'Stoffig (solo) — Frank Taal Gallery'),
+    ('2024', 'Spring Showcase (group show)'), ('2024', 'ECHTER — Moving Gallery, Utrecht'),
+    ('2024', 'Art Rotterdam — Frank Taal Gallery'), ('2024', 'Alles in de wind — Kromhoutstraat, Utrecht'),
+    ('2023', 'Blauwdruk — Kunsthal KAdE'), ('2023', 'BigArt — Bijlmerbajes'), ('2023', 'Prospects — Art Rotterdam'),
+    ('2022', 'Baksteen — Kunsthal KAdE'), ('2021', 'This Art Fair — Kromhouthal, Amsterdam'),
+    ('2020', 'Summerheat — Logman, Utrecht'), ('2020', 'Boven de Bank — Logman, Utrecht'),
+    ('2020', 'Halewinkel Pop-up Store'), ('2019', 'Florens Kool — De Volmolen, Amersfoort'),
+    ('2019', 'The Next Generation — Frame de Galerie, Amersfoort'), ('2018', 'Salon ’18 — Rietveldpaviljoen, Amersfoort'),
+    ('2018', 'De Postkamer — Lou Oudenoord, Utrecht'), ('2018', 'Kunstbeurs Nul — Amersfoort'),
+    ('2018', 'Another City — Amersfoort'), ('2017', 'Florens Kool — Stadsgalerij, Gemeentehuis Amersfoort'),
+    ('2017', 'Host — Amersfoort'), ('2016', 'Blauwdruk in de Zevende Hemel — NH Hotel Amersfoort'),
+]
+COLLECTIONS = ['Ministry of Foreign Affairs', 'Ministry of Education, Culture & Science', 'Collectie De Groen', 'Museum Flehite, Amersfoort']
+
+
+def title(p):
+    return p['title'] + (f" ({p['subtitle']})" if p.get('subtitle') else '')
+
+
+def page(r, active, body, ttl, desc, cls='', now=('', '')):
+    nav = ', '.join(
+        f'<a href="{r}{href}"{" class=on" if name == active else ""}>{name}</a>'
+        for name, href in [('Home', ''), ('Work', 'work/'), ('Information', 'information/'), ('Contact', 'contact/')])
+    return f'''<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{e(ttl)}</title>
+<meta name="description" content="{e(desc)}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{r}assets/style.css">
+</head>
+<body class="{cls}">
+{body['before'] if isinstance(body, dict) else ''}
+<div class="bar">
+  <div class="k1"><a href="{r}" id="w1">Florens</a></div>
+  <div class="k2"><a href="{r}" id="w2">Kool</a></div>
+  <nav>{nav}</nav>
+  <div class="now"><b id="nowT">{e(now[0])}</b><span id="nowD">{e(now[1])}</span></div>
+  <div class="prog"><i id="prog"></i><u></u></div>
+</div>
+{body['main'] if isinstance(body, dict) else body}
+<footer>
+  <span>© Florens Kool</span>
+  <a href="mailto:florenskool@gmail.com">florenskool@gmail.com</a>
+  <a href="https://instagram.com/florenskool" target="_blank" rel="noopener">Instagram</a>
+  <a href="#top" onclick="scrollTo(0,0);return false">Back to top ↑</a>
+</footer>
+<script src="{r}assets/site.js"></script>
+</body>
+</html>
+'''
+
+
+def write(path, content):
+    full = os.path.join(ROOT, path)
+    os.makedirs(os.path.dirname(full), exist_ok=True)
+    with open(full, 'w', encoding='utf-8') as f:
+        f.write(content)
+
+
+def img(r, f, alt, lazy=True):
+    return f'<img{" loading=lazy" if lazy else ""} src="{r}img/{e(f)}" alt="{e(alt)}">'
+
+
+# ---------- Home ----------
+def build_home():
+    r = ''
+    items = []
+    for i, p in enumerate(P):
+        first = p['blocks'][0]
+        wide = first['type'] in ('pair', 'wide', 'quad', 'full')
+        imgs = ''.join(img(r, f, title(p)) for f in (first['images'][:2] if first['type'] == 'pair' else [p['cover']]))
+        inner = f'<div class="pair">{imgs}</div>' if first['type'] == 'pair' else imgs
+        items.append(
+            f'<a class="item {"w" if first["type"] in ("pair", "wide") else "c"}" href="project/{e(p["slug"])}/" '
+            f'data-t="{e(p["title"])}" data-d="{e(p["summary"])} ({e(p["year"])})">'
+            f'<figure><div class="fr">{inner}</div><figcaption><b>{e(title(p))}</b><span>{e(", ".join(p["categories"]))}, {e(p["year"])}</span></figcaption></figure></a>')
+    before = '''<header class="hero" id="top">
+  <h1 class="big"><span class="n">Florens Kool</span><span class="g">A painter in Deventer who gives the overlooked the attention of fine painting.</span></h1>
+</header>'''
+    main = f'<main class="stream">{"".join(items)}<a class="more" href="work/">All work →</a></main>'
+    write('index.html', page(r, 'Home', {'before': before, 'main': main}, 'Florens Kool — Painting',
+                             'Florens Kool is a Dutch painter from Deventer who renders everyday, overlooked subjects with the precision of fine painting.',
+                             'home', ('NEW', f"{P[0]['title']}, {P[0]['summary'].lower()} ({P[0]['year']})")))
+
+
+# ---------- Work ----------
+def build_work():
+    r = '../'
+    cats = ['All'] + sorted({c for p in P for c in p['categories']})
+    cards, rows = [], []
+    for i, p in enumerate(P):
+        n = f'{i + 1:02d}'
+        dc = e('|'.join(p['categories']))
+        cards.append(
+            f'<a class="card" href="{r}project/{e(p["slug"])}/" data-cats="{dc}"><figure><div class="fr">{img(r, p["cover"], title(p))}</div>'
+            f'<figcaption><span><span>{n}</span><b>{e(p["title"])}</b></span><span>{e(" · ".join(p["categories"]))}</span></figcaption></figure></a>')
+        rows.append(
+            f'<a href="{r}project/{e(p["slug"])}/" data-cats="{dc}"><span class="num m">{n}</span>{img(r, p["cover"], "")}'
+            f'<span>{e(title(p))}</span><span class="cat m">{e(" · ".join(p["categories"]))}</span><span class="m">{e(p["year"])}</span></a>')
+    filt = ''.join(f'<button type="button" data-f="{e(c)}"{" class=on" if c == "All" else ""}>{e(c)}</button>' for c in cats)
+    main = f'''<header class="top"><h1 class="big" id="filterTitle">All</h1></header>
+<div id="work">
+<div class="controls">
+  <div><p>Filter:</p>{filt}</div>
+  <div><p>View:</p><button type="button" data-v="Grid" class="on">Grid</button><button type="button" data-v="List">List</button></div>
+</div>
+<div class="grid">{"".join(cards)}</div>
+<div class="list">{"".join(rows)}</div>
+</div>'''
+    write('work/index.html', page(r, 'Work', main, 'Work — Florens Kool', 'All paintings by Florens Kool, 2021–2025.', 'work',
+                                  ('Work', f'{len(P)} projects, 2021–2025')))
+
+
+# ---------- Project ----------
+def build_project(i, p):
+    r = '../../'
+    blocks = []
+    for b in p['blocks']:
+        t = b['type']
+        imgs = ''.join(img(r, f, title(p), lazy=bi > 0 or t != 'single') for bi, f in enumerate(b['images']))
+        inner = {'pair': f'<div class="pair">{imgs}</div>', 'quad': f'<div class="quad">{imgs}</div>'}.get(t, imgs)
+        cap = f'<figcaption><span>{e(b["caption"])}</span></figcaption>' if b.get('caption') else ''
+        cls = {'single': 'c', 'full': 'full'}.get(t, '')
+        blocks.append(f'<figure class="zoom {cls}"><div class="fr">{inner}</div>{cap}</figure>')
+    w0 = p['works'][0]
+    coll = next((w['collection'] for w in p['works'] if w['collection']), '—')
+    meta = [('Year', p['year']), ('Category', ', '.join(p['categories'])),
+            ('Size' if len(p['works']) == 1 else 'Works', w0['size'] if len(p['works']) == 1 else f"{len(p['works'])} paintings"),
+            ('Collection', coll)]
+    specs = ''.join(f'<li><b>{e(w["title"])}</b><span>{e(", ".join(x for x in [w["size"], w["medium"], w["year"], w["collection"]] if x))}</span></li>' for w in p['works'])
+    lead = f'<p class="lead">{e(p["intro"])}</p>' if p.get('intro') else ''
+    text = ''.join(f'<p>{e(t)}</p>' for t in p.get('text', []))
+    nxt = P[(i + 1) % len(P)]
+    main = f'''<header class="top">
+  <h1 class="big">{e(p["title"])}{f'<span class="sub">{e(p["subtitle"])}</span>' if p.get('subtitle') else ''}</h1>
+</header>
+<div class="meta">{"".join(f'<div><p>{k}:</p>{e(v)}</div>' for k, v in meta)}</div>
+<section class="blocks">{"".join(blocks)}</section>
+<section class="story"><div>{lead}{text}</div><ul class="specs">{specs}</ul></section>
+<a class="next" href="{r}project/{e(nxt["slug"])}/"><p>Next project</p><span class="h2">{e(nxt["title"])} →</span></a>
+<div class="lb" id="lb" role="dialog" aria-label="Enlarged image"><img alt=""></div>'''
+    write(f'project/{p["slug"]}/index.html', page(r, 'Work', main, f'{title(p)} — Florens Kool',
+                                                  f'{title(p)}, {p["year"]}. {p["summary"]}. Painting by Florens Kool.',
+                                                  'project', (p['title'], f"{p['summary']} ({p['year']})")))
+
+
+# ---------- Information ----------
+def build_info():
+    r = '../'
+    ex = ''.join(f'<li><b>{y}</b><span>{e(t)}</span></li>' for y, t in EXHIBITIONS)
+    co = ''.join(f'<li><b>—</b><span>{e(t)}</span></li>' for t in COLLECTIONS)
+    main = f'''<header class="top"><h1 class="big">Nothing out of <span class="g">the ordinary</span></h1></header>
+<section class="info">
+  <div class="shots">
+    <figure><div class="fr">{img(r, "stoffig-overview-standard-d5lrbp.jpg", "Exhibition view of the solo show Stoffig at Frank Taal Gallery", False)}</div><figcaption><span>Solo exhibition Stoffig, Frank Taal Gallery, 2024</span></figcaption></figure>
+    <figure><div class="fr">{img(r, "theedoek-4-detail-standard.jpg", "Detail of Theedoek #4")}</div><figcaption><span>Theedoek #4, detail</span></figcaption></figure>
+    <figure><div class="fr">{img(r, "img_8999-standard.jpg", "Florens Kool")}</div></figure>
+  </div>
+  <div>
+    <p class="lead">I explore how painterly means can be used to depict everyday subjects: banal, trivial and often barely noticed motifs from my immediate surroundings.</p>
+    <p>By rendering these subjects with the attentiveness and precision of fine painting, a tension arises between the careful execution of the work and the apparent carelessness of what is depicted. This tension forms an important driving force within my practice and is continually explored.</p>
+    <p>Illusionism plays a central role in this process, not as mere optical deception, but as a way to play with expectations. Fine painting is often associated with virtuosity for its own sake—an exhibition of skill without necessity. I consciously engage with this connotation, using craft and technique to direct attention toward the inconspicuous and seemingly insignificant aspects of everyday life, and to uncover value in what usually escapes our notice.</p>
+    <p>The subjects I choose have a self-evident presence in our lived environment: objects and materials that have become invisible through their triviality, yet simultaneously carry cultural and sensory value. A plain cheese sandwich, the texture of brick—elements that shape the tactility of the world around us. I am drawn to subjects in which a strong sense of place emerges, where the everyday also reveals something culturally specific. My aim is to paint these motifs in a way that preserves their banal appearance while simultaneously making their underlying layers visible.</p>
+    <h3>Collections</h3><ul class="ex">{co}</ul>
+    <h3>Exhibitions</h3><ul class="ex">{ex}</ul>
+  </div>
+</section>'''
+    write('information/index.html', page(r, 'Information', main, 'Information — Florens Kool',
+                                         'About Florens Kool: statement, exhibitions and collections.', 'info',
+                                         ('About', 'Statement, exhibitions and collections')))
+
+
+# ---------- Contact ----------
+def build_contact():
+    r = '../'
+    main = '''<header class="top"><h1 class="big">Contact</h1></header>
+<section class="contact">
+  <p>Interested in the work, have a question, or would you like to discuss a collaboration or commission? Please get in touch.</p>
+  <a class="mail" href="mailto:florenskool@gmail.com">florenskool@gmail.com</a>
+  <div class="cgrid">
+    <div><b>Phone</b><a href="tel:+31651038994">+31 6 51 03 89 94</a></div>
+    <div><b>Social</b><a href="https://instagram.com/florenskool" target="_blank" rel="noopener">Instagram</a><br><a href="https://wa.me/31651038994" target="_blank" rel="noopener">WhatsApp</a></div>
+    <div><b>Studio</b>Rielerweg 62<br>7614 ZH Deventer</div>
+    <div><b>Gallery</b>Frank Taal Gallery</div>
+  </div>
+</section>'''
+    write('contact/index.html', page(r, 'Contact', main, 'Contact — Florens Kool', 'Contact Florens Kool for enquiries and commissions.',
+                                     'contact', ('Contact', 'Commissions and enquiries welcome')))
+
+
+if __name__ == '__main__':
+    shutil.rmtree(os.path.join(ROOT, 'project'), ignore_errors=True)
+    build_home(); build_work(); build_info(); build_contact()
+    for i, p in enumerate(P):
+        build_project(i, p)
+    print(f'Built home, work, information, contact and {len(P)} project pages.')
