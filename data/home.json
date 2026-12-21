@@ -1,0 +1,11 @@
+[
+  {"project": "een-jong-stel", "layout": "full", "image": "view-standard.jpg"},
+  {"project": "speedmaster", "layout": "standing", "image": "speedmaster-high.jpg"},
+  {"project": "baksteen", "layout": "full", "image": "drieluik-2-high-5gik3m.jpg"},
+  {"project": "een-minister", "layout": "standing", "image": "portret-mw-paul-high.jpg"},
+  {"project": "folded-canvases", "layout": "full", "image": "stoffig-frank-taal-1-standard-utwsxo.jpg"},
+  {"project": "frikandelbroodje", "layout": "standing", "image": "frikandelbroodje-high.jpg"},
+  {"project": "container", "layout": "full", "image": "container-high-wiq4eh.jpg"},
+  {"project": "drie-witte-puntjes", "layout": "standing", "image": "driewittepuntjes-high.jpg"},
+  {"project": "een-tweeling", "layout": "inset", "image": "eentweeling-1-high.jpg", "inset": ["eentweeling-1-high.jpg", "eentweelin-2-high.jpg"]}
+]

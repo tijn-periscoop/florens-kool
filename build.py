@@ -155,25 +155,34 @@ def build_home_wall():
 
 
 def build_home():
+    """Home: one project per row, alternating full-bleed and standing images.
+    Order and images come from data/home.json. Layouts: full, standing, inset
+    (a full-bleed background with the work itself centred on top)."""
     if HOME_WALL:
         return build_home_wall()
     r = ''
+    rows = json.load(open(os.path.join(ROOT, 'data', 'home.json'), encoding='utf-8'))
+    byslug = {p['slug']: p for p in P}
     items = []
-    for p in P:
-        first = p['blocks'][0]
-        imgs = ''.join(img(r, f, title(p)) for f in (first['images'][:2] if first['type'] == 'pair' else [p['cover']]))
-        inner = f'<div class="pair">{imgs}</div>' if first['type'] == 'pair' else imgs
+    for row in rows:
+        p = byslug[row['project']]
+        lay = row['layout']
+        if lay == 'inset':
+            ins = ''.join(f'<img loading="lazy" src="img/{e(f)}" alt="{e(title(p))}">' for f in row['inset'])
+            pic = f'<div class="bgimg"><img loading="lazy" src="img/{e(row["image"])}" alt=""></div><div class="ins">{ins}</div>'
+        else:
+            pic = f'<img loading="lazy" src="img/{e(row["image"])}" alt="{e(title(p))}">'
         items.append(
-            f'<a class="item {"w" if first["type"] in ("pair", "wide") else "c"}" href="project/{e(p["slug"])}/" '
-            f'data-t="{e(p["title"])}" data-d="{e(p["summary"])} ({e(p["year"])})">'
-            f'<figure><div class="fr">{inner}</div><figcaption>{lbl(*summary(p))}</figcaption></figure></a>')
+            f'<a class="item {lay}" href="project/{e(p["slug"])}/" data-t="{e(p["title"])}" data-d="{e(p["summary"])} ({e(p["year"])})">'
+            f'<figure><div class="pic">{pic}</div><figcaption>{lbl(*summary(p))}</figcaption></figure></a>')
+    first = byslug[rows[0]['project']]
     before = '''<header class="hero" id="top">
   <h1 class="big"><span class="n">Florens Kool</span><span class="g">A painter in Deventer who gives the overlooked the attention of fine painting.</span></h1>
 </header>'''
-    main = f'<main class="stream">{"".join(items)}<a class="more" href="work/">All work →</a></main>'
+    main = f'<main class="stream rows">{"".join(items)}<a class="more" href="work/">All work →</a></main>'
     write('index.html', page(r, 'Home', {'before': before, 'main': main}, 'Florens Kool — Painting',
                              'Florens Kool is a Dutch painter from Deventer who renders everyday, overlooked subjects with the precision of fine painting.',
-                             'pg-home home', ('NEW', f"{P[0]['title']}, {P[0]['summary'].lower()} ({P[0]['year']})")))
+                             'pg-home home', (first['title'], f"{first['summary']} ({first['year']})")))
 
 
 # ---------- Work ----------
