@@ -65,7 +65,7 @@ figcaption b{color:var(--ink);font-weight:600}
 .controls button.on{background:#fff;color:var(--ink)}
 .controls button:hover{color:var(--ink)}
 @media(max-width:800px){.controls{grid-template-columns:1fr 1fr}.controls>div:first-child{grid-column:1}}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:0 10px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 10px;padding:0 10px}
 .grid .card .fr{aspect-ratio:4/5;display:flex;align-items:center;justify-content:center}
 .grid .card img{width:auto;max-width:100%;max-height:100%;object-fit:contain}
 .grid .card figcaption span:first-child{display:flex;gap:14px}
@@ -86,8 +86,10 @@ figcaption b{color:var(--ink);font-weight:600}
 .meta p{margin:0;color:var(--mute)}
 .meta div{font-weight:600}
 @media(max-width:700px){.meta{grid-template-columns:1fr 1fr}}
-.blocks{padding:4vh 10px 0;display:grid;gap:10px}
-.blocks .c{width:min(640px,100%);margin:0 auto}
+.blocks{padding:6vh 10px 0;display:grid;gap:14vh}
+.blocks .c{width:min(560px,100%);margin:0 auto}
+.blocks .w{width:min(1000px,100%);margin:0 auto}
+.blocks .pair img{max-height:78vh;object-fit:contain}
 .blocks .full .fr{padding:0;background:none}
 .story{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,4vw,64px);padding:16vh 10px 0}
 .story p{font-size:16.5px;line-height:1.55;color:#444;margin:0 0 1em;max-width:62ch}

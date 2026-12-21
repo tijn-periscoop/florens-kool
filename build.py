@@ -33,7 +33,7 @@ def title(p):
 
 
 def page(r, active, body, ttl, desc, cls='', now=('', '')):
-    nav = ', '.join(
+    nav = ',&nbsp;'.join(
         f'<a href="{r}{href}"{" class=on" if name == active else ""}>{name}</a>'
         for name, href in [('Home', ''), ('Work', 'work/'), ('Information', 'information/'), ('Contact', 'contact/')])
     return f'''<!DOCTYPE html>
@@ -140,7 +140,7 @@ def build_project(i, p):
         imgs = ''.join(img(r, f, title(p), lazy=bi > 0 or t != 'single') for bi, f in enumerate(b['images']))
         inner = {'pair': f'<div class="pair">{imgs}</div>', 'quad': f'<div class="quad">{imgs}</div>'}.get(t, imgs)
         cap = f'<figcaption><span>{e(b["caption"])}</span></figcaption>' if b.get('caption') else ''
-        cls = {'single': 'c', 'full': 'full'}.get(t, '')
+        cls = {'single': 'c', 'full': 'full', 'pair': 'w', 'quad': 'w', 'wide': 'w'}.get(t, '')
         blocks.append(f'<figure class="zoom {cls}"><div class="fr">{inner}</div>{cap}</figure>')
     w0 = p['works'][0]
     coll = next((w['collection'] for w in p['works'] if w['collection']), '—')
